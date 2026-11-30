@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#09090f">
+  <meta name="description" content="AIRA CORE — a personal command center for notes, code experiments, ideas and knowledge.">
+  <title>AIRA CORE — Command Center</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="ambient ambient-a"></div><div class="ambient ambient-b"></div>
+<div class="app">
+  <aside class="sidebar" id="sidebar">
+    <a class="brand" href="#" aria-label="AIRA CORE home"><span class="brand-mark"><i></i><i></i><i></i></span><span><b>AIRA<span>CORE</span></b><small>PERSONAL COMMAND CENTER</small></span></a>
+    <p class="side-label">WORKSPACE</p>
+    <nav>
+      <button class="nav active" data-view="overview"><span>◈</span> Overview <small>01</small></button>
+      <button class="nav" data-view="notes"><span>▤</span> Smart Notes <small>02</small></button>
+      <button class="nav" data-view="lab"><span>⌘</span> Code Lab <small>03</small></button>
+      <button class="nav" data-view="ideas"><span>✳</span> Idea Generator <small>04</small></button>
+      <button class="nav" data-view="knowledge"><span>⌑</span> Knowledge Hub <small>05</small></button>
+    </nav>
+    <div class="sidebar-bottom"><div class="system"><i></i><span><b>All systems nominal</b><small>LOCAL ENVIRONMENT</small></span></div><p class="version">AIRA CORE <span>v1.0.0</span></p></div>
+  </aside>
+  <main>
+    <header class="topbar"><button class="menu" id="menu" aria-label="Toggle menu">☰</button><div class="crumb">WORKSPACE <span>/</span> <b id="crumb">OVERVIEW</b></div><div class="top-right"><span class="local"><i></i> LOCAL MODE</span><span class="avatar">A</span></div></header>
+
+    <section class="view active" id="view-overview">
+      <div class="hero">
+        <div class="hero-copy"><p class="eyebrow">— YOUR DIGITAL SPACE —</p><h1>Think clearly.<br><em>Build</em> intelligently.</h1><p class="intro">A focused workspace for capturing ideas, exploring code, and keeping knowledge within reach.</p><button class="primary" data-go="notes">Open workspace <span>↗</span></button></div>
+        <div class="core-art"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="orbit orbit-three"></div><div class="glow"></div><div class="core"><b>A</b></div><div class="core-caption"><i></i> CORE ONLINE<small>LOCAL SESSION</small></div></div>
+      </div>
+      <div class="section-head"><div><p class="eyebrow">AT A GLANCE</p><h2>Your workspace</h2></div><span class="muted" id="today"></span></div>
+      <div class="stats">
+        <article class="stat"><div>Saved notes <span>▤</span></div><b id="noteCount">0</b><small>Ideas worth keeping</small></article>
+        <article class="stat"><div>Code snippets <span>⌘</span></div><b id="snippetCount">0</b><small>Experiments in your lab</small></article>
+        <article class="stat"><div>Generated ideas <span>✳</span></div><b id="ideaCount">0</b><small>Possibilities explored</small></article>
+        <article class="stat accent"><div>Environment <span>◉</span></div><b>LOCAL</b><small>Your data stays in this browser</small></article>
+      </div>
+      <div class="lower">
+        <article class="panel quick"><div class="panel-head"><div><p class="eyebrow">QUICK ACCESS</p><h3>Jump back in</h3></div><span>↗</span></div>
+          <button class="quick-link" data-go="notes"><i>▤</i><span><b>Capture a thought</b><small>Write and save a note</small></span><strong>→</strong></button>
+          <button class="quick-link" data-go="lab"><i>⌘</i><span><b>Test an idea</b><small>Run a small code experiment</small></span><strong>→</strong></button>
+          <button class="quick-link" data-go="ideas"><i>✳</i><span><b>Find inspiration</b><small>Generate a project prompt</small></span><strong>→</strong></button>
+        </article>
+        <article class="panel quote"><span class="quote-mark">“</span><p class="eyebrow">A NOTE TO SELF</p><h3>Curiosity is a starting point. Consistency turns it into progress.</h3><small>— AIRA CORE PRINCIPLE</small></article>
+      </div>
+      <footer>AIRA CORE <span>·</span> A DIGITAL WORKSPACE FOR CURIOUS MINDS</footer>
+    </section>
+
+    <section class="view" id="view-notes">
+      <div class="page-head"><div><p class="eyebrow">YOUR PERSONAL ARCHIVE</p><h1>Smart <em>Notes</em></h1><p>Capture a thought before it disappears.</p></div><span class="page-icon">▤</span></div>
+      <div class="notes-layout">
+        <form class="panel note-form" id="noteForm"><div class="panel-head"><div><p class="eyebrow">NEW ENTRY</p><h3>Create a note</h3></div><span>＋</span></div>
+          <label for="noteTitle">TITLE</label><input id="noteTitle" maxlength="70" placeholder="Give your thought a name..." required>
+          <label for="noteBody">CONTENT</label><textarea id="noteBody" rows="7" maxlength="1500" placeholder="Start writing here..." required></textarea>
+          <div class="form-foot"><small>Stored in this browser</small><button class="primary" type="submit">Save note <span>＋</span></button></div>
+        </form>
+        <div class="collection"><div class="collection-head"><div><p class="eyebrow">YOUR COLLECTION</p><h3>Saved entries <span class="count" id="notesTotal">0</span></h3></div><input class="search" id="noteSearch" placeholder="Search notes..." aria-label="Search notes"></div><div id="notesList" class="notes-list"></div></div>
+      </div>
+    </section>
+
+    <section class="view" id="view-lab">
+      <div class="page-head"><div><p class="eyebrow">EXPERIMENT WITHOUT FRICTION</p><h1>Code <em>Lab</em></h1><p>A lightweight HTML, CSS and JavaScript playground.</p></div><span class="page-icon">⌘</span></div>
+      <div class="lab-toolbar"><span><i class="live-dot"></i> EDITOR <span class="muted">/ LIVE PREVIEW</span></span><div><button class="ghost" id="resetCode">Reset</button><button class="primary" id="runCode">Run preview <span>▶</span></button></div></div>
+      <div class="lab-grid"><div class="editors">
+        <div class="editor"><div class="editor-head"><i class="html-dot"></i> index.html <small>HTML</small></div><textarea id="htmlCode" spellcheck="false" aria-label="HTML editor"></textarea></div>
+        <div class="editor"><div class="editor-head"><i class="css-dot"></i> style.css <small>CSS</small></div><textarea id="cssCode" spellcheck="false" aria-label="CSS editor"></textarea></div>
+        <div class="editor"><div class="editor-head"><i class="js-dot"></i> script.js <small>JS</small></div><textarea id="jsCode" spellcheck="false" aria-label="JavaScript editor"></textarea></div>
+      </div><div class="preview"><div class="preview-head">PREVIEW WINDOW <span><i></i> SANDBOXED</span></div><iframe id="previewFrame" title="Code preview" sandbox="allow-scripts"></iframe><small>Preview runs in an isolated frame. Avoid entering sensitive data.</small></div></div>
+      <div class="lab-foot"><span id="labMessage">Ready for your next experiment.</span><button class="ghost" id="saveSnippet">Save current snippet ↓</button></div>
+    </section>
+
+    <section class="view" id="view-ideas">
+      <div class="page-head"><div><p class="eyebrow">A SPARK FOR WHAT'S NEXT</p><h1>Idea <em>Generator</em></h1><p>Explore a fresh project direction whenever you need a nudge.</p></div><span class="page-icon">✳</span></div>
+      <div class="idea-stage panel"><div class="idea-orb">✳</div><p class="eyebrow">THE IDEA ENGINE</p><h2 id="ideaTitle">A new direction is waiting.</h2><p id="ideaDescription">Generate a project prompt and turn a small curiosity into a practical experiment.</p><div class="tags" id="ideaTags"><span>CREATIVITY</span><span>BUILD</span><span>EXPLORE</span></div><button class="primary" id="generateIdea">Generate an idea <span>✳</span></button><button class="text-button" id="saveIdea">Save this idea to notes ↗</button></div>
+      <p class="footnote">Ideas are selected from a built-in prompt collection. No external AI service or API is used.</p>
+    </section>
+
+    <section class="view" id="view-knowledge">
+      <div class="page-head"><div><p class="eyebrow">A SMALL LIBRARY OF BIG IDEAS</p><h1>Knowledge <em>Hub</em></h1><p>Short, practical refreshers for the building blocks of the web.</p></div><span class="page-icon">⌑</span></div>
+      <div class="knowledge-tools"><div id="filters" class="filters"><button class="filter active" data-filter="All">All topics</button><button class="filter" data-filter="HTML">HTML</button><button class="filter" data-filter="CSS">CSS</button><button class="filter" data-filter="JavaScript">JavaScript</button><button class="filter" data-filter="Web">Web</button></div><input class="search" id="knowledgeSearch" placeholder="Find a concept..." aria-label="Search knowledge"></div>
+      <div class="knowledge-grid" id="knowledgeGrid"></div>
+    </section>
+  </main>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="app.js"></script>
+</body></html>
